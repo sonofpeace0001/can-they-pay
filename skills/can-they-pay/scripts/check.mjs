@@ -276,7 +276,7 @@ export async function checkCode(root) {
     const paymentFile = PAYMENT_FILE.test(file + text);
     if (urlsIn(text).some(u => classifyLink(u))) sawPayment = true;
     const liveHere = new Set(urlsIn(text).map(u => classifyLink(u)).filter(c => c?.mode === 'live').map(c => c.provider));
-    text.split('\n').forEach((line, i) => {
+    text.split(/\r?\n/).forEach((line, i) => {
       const where = `${file}:${i + 1}`;
       for (const k of findKeys(line)) {
         sawPayment = true;

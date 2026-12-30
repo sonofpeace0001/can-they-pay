@@ -270,3 +270,9 @@ test('in code, a test link stays a fail next to a live one or with a ? in it', (
 test('giving a checkout address as the site is explained, not crawled', async () => {
   assert.match((await checkSite('https://buy.stripe.com/test_abc')).error, /Use "link"/);
 });
+
+test('Windows line endings give the same answer', () => project({
+  'pay.js': 'const url = "https://buy.stripe.com/test_abc"; // show this if asked\r\nconst a = 1;\r\n',
+}, async dir => {
+  assert.deepEqual((await checkCode(dir)).items.map(i => [i.level, i.where]), [['fix', 'pay.js:1']]);
+}));
